@@ -1,123 +1,88 @@
-package com.example.Practicas
-import android.R
+package com.example.practicas
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-
-import com.example.practica03.ui.theme.Practica03Theme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
-            Practica03Theme {
+            MaterialTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    val focusManager = LocalFocusManager.current
-                    val items = listOf(
-                        Color.Blue,
-                        Color.Black,
-                        Color.Cyan,
-                        Color.Yellow,
-                        Color.Red,
-                        Color.Gray,
-                        Color.Green,
-                        Color.DarkGray,
-                        Color.Magenta
-                    )
-                    MainScreen(items)
+                    CalculadoraISR()
                 }
-
             }
         }
     }
 }
 
-
 @Composable
-fun MainScreen(items : List<Color>) {
+fun CalculadoraISR() {
+    var sueldo by remember { mutableStateOf("") }
+    var isr by remember { mutableStateOf("") }
+    var neto by remember { mutableStateOf("") }
 
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(20.dp),
+        verticalArrangement = Arrangement.Bottom,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Row() {
-            Image(
-                painter = painterResource(id = R.drawable.imagen_sat),
-                contentDescription = null
-            )
-        }
-        Row(){
-            Texto("Clorox",
-                Color.Blue,
-                Color.White)
-            Spacer(modifier = Modifier.padding(10.dp))
-            Texto ("Precio",
-                Color.Red,
-                Color.White)
-        }
-        Spacer(modifier = Modifier.padding(20.dp))
-        LazyRow() {
-            items(items.size) {index->
-                for (item in items) {
-                    Circulo(item)
-                }
+        Spacer(modifier = Modifier.height(60.dp)) // pequeño margen arriba para separar del fondo
+
+        OutlinedTextField(
+            value = sueldo,
+            onValueChange = { sueldo = it },
+            label = { Text("Sueldo") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(onClick = {
+            val sueldoDouble = sueldo.toDoubleOrNull()
+            if (sueldoDouble != null) {
+                val calculoISR = sueldoDouble * 0.16
+                val calculoNeto = sueldoDouble - calculoISR
+                isr = "%.2f".format(calculoISR)
+                neto = "%.2f".format(calculoNeto)
+            } else {
+                isr = "Error"
+                neto = "Error"
             }
+        }) {
+            Text("Calcular")
         }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        OutlinedTextField(
+            value = isr,
+            onValueChange = {},
+            label = { Text("ISR") },
+            readOnly = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        OutlinedTextField(
+            value = neto,
+            onValueChange = {},
+            label = { Text("Sueldo Neto") },
+            readOnly = true,
+            modifier = Modifier.fillMaxWidth()
+        )
     }
 }
-
-@Composable
-fun Texto(texto:String, fondo: Color,
-          colorLetra: Color){
-    Text(
-        text=texto,
-        color=colorLetra,
-        fontSize=70.sp,
-        modifier= Modifier
-            .background(fondo)
-    )
-}
-
-@Composable
-fun Circulo(color:Color){
-    Box(
-        modifier= Modifier
-            .background(color, shape = CircleShape)
-            .size(70.dp)
-
-    )
-}
-
-
-
-
