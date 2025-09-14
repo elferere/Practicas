@@ -168,7 +168,7 @@ fun calcular(entrada: String): String {
             i += 2
         }
         resultado.toString()
-    } catch (e: Exception) {
+    } catch (_: Exception) {
         "Error"
     }
 }
