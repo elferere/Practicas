@@ -171,4 +171,5 @@ fun calcular(entrada: String): String {
     } catch (_: Exception) {
         "Error"
     }
+
 }
