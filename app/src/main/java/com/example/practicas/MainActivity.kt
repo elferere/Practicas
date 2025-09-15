@@ -1,5 +1,5 @@
 package com.example.practicas
-
+import androidx.compose.foundation.Image
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -8,6 +8,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
@@ -38,7 +39,19 @@ fun CalculadoraISR() {
             .padding(20.dp),
         verticalArrangement = Arrangement.Bottom,
         horizontalAlignment = Alignment.CenterHorizontally
+
+
     ) {
+
+        Row{
+            Image(
+                painter = painterResource(id = R.drawable.imagen_sat),
+                contentDescription = null
+
+
+            )
+
+        }
         Spacer(modifier = Modifier.height(60.dp)) // pequeño margen arriba para separar del fondo
 
         OutlinedTextField(
