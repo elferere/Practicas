@@ -99,4 +99,4 @@ fun CalculadoraISR() {
         )
     }
 }
-//Luis
+//Luis orozco
