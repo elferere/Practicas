@@ -52,7 +52,7 @@ fun CalculadoraISR() {
             )
 
         }
-        Spacer(modifier = Modifier.height(60.dp)) // pequeño margen arriba para separar del fondo
+        Spacer(modifier = Modifier.height(60.dp))
 
         OutlinedTextField(
             value = sueldo,
