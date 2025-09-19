@@ -123,7 +123,7 @@ fun CalculadoraUI() {
     }
 }
 
-// Función del botón
+// Función del botón f
 @Composable
 fun CalculatorButton(
     text: String,
